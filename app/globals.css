@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #e5f7ff;
+  --surface: rgba(8, 16, 31, 0.88);
+  --surface-strong: rgba(10, 18, 34, 0.96);
+  --text-muted: #94a3b8;
+  --accent: #00f6ff;
+  --accent-2: #8b5cf6;
 }
 
 @theme inline {
@@ -12,15 +17,206 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--background);
+  background-image: radial-gradient(circle at 12% 10%, rgba(0, 246, 255, 0.16), transparent 20%),
+    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.14), transparent 18%),
+    radial-gradient(circle at 50% 72%, rgba(99, 102, 241, 0.08), transparent 20%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.08), transparent 0.35rem),
+    radial-gradient(circle at 74% 20%, rgba(255, 255, 255, 0.06), transparent 0.3rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 35%, rgba(255, 255, 255, 0.04) 65%, transparent 100%);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.thank-you-background {
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes matrix-fall {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.4;
+  }
+  16% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 120vh, 0);
+    opacity: 0;
+  }
+}
+
+.matrix-column {
+  animation-name: matrix-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-direction: normal;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+  will-change: transform, opacity;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  transform: translateZ(0);
+}
+
+.matrix-char {
+  display: block;
+  min-width: 1ch;
+  text-align: center;
+  animation-name: matrix-char-flicker;
+  animation-duration: var(--matrix-char-duration, 1.6s);
+  animation-delay: var(--matrix-char-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.kinetic-char {
+  display: inline-block;
+  animation: kinetic-typo 1.2s ease-in-out infinite;
+  animation-delay: var(--char-delay, 0s);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+@keyframes matrix-char-flicker {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(1px);
+  }
+  75% {
+    opacity: 0.92;
+    transform: translateY(-0.5px);
+  }
+}
+
+@keyframes kinetic-typo {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.95;
+  }
+  25% {
+    transform: translateY(-2px) rotate(-1deg) scale(1.02);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-4px) rotate(1deg) scale(1.04);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-2px) rotate(-0.5deg) scale(1.03);
+    opacity: 1;
+  }
+}
+
+.thank-you-cycle {
+  position: relative;
+}
+
+.thank-you-msg {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: thank-you-cycle 16s ease-in-out infinite;
+}
+
+.thank-you-msg:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.thank-you-msg:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.thank-you-msg:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.thank-you-msg:nth-child(4) {
+  animation-delay: 6s;
+}
+
+.thank-you-msg:nth-child(5) {
+  animation-delay: 8s;
+}
+
+.thank-you-msg:nth-child(6) {
+  animation-delay: 10s;
+}
+
+.thank-you-msg:nth-child(7) {
+  animation-delay: 12s;
+}
+
+.thank-you-msg:nth-child(8) {
+  animation-delay: 14s;
+}
+
+@keyframes thank-you-cycle {
+  0%,
+  12.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  16%,
+  28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+::selection {
+  background: rgba(0, 246, 255, 0.24);
+  color: white;
 }
